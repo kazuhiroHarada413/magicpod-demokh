@@ -1,0 +1,15 @@
+{
+  "name": "e2e-contactsdemo",
+  "private": true,
+  "description": "e2e tests for the Android contacts demo app",
+  "scripts": {
+    "test": "e2e run",
+    "test:ci": "e2e run --strict-cache --reporter list,junit"
+  },
+  "devDependencies": {
+    "@agentclientprotocol/claude-agent-acp": "^0.118.1",
+    "@e2e-dev/acp": "^0.1.5",
+    "@e2e-dev/mobile": "^0.13.1",
+    "e2e": "^0.26.1"
+  }
+}

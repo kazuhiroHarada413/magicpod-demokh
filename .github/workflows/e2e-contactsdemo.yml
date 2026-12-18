@@ -1,0 +1,61 @@
+name: e2e tests (contacts demo)
+
+# Runs on every push to any branch. Can also be started by hand from the Actions tab.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: e2e/contactsdemo
+    env:
+      # Send no usage data from e2e.
+      E2E_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # The Android emulator needs hardware acceleration (KVM) on Linux runners.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: e2e/contactsdemo/package-lock.json
+
+      - name: Install e2e
+        run: npm ci
+
+      # The AI step replays the recording committed in .e2e/cache, so no model,
+      # API key or Claude login is used here. --strict-cache fails the run
+      # instead of calling a model if the recording no longer matches the app.
+      - name: Run e2e tests on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          working-directory: e2e/contactsdemo
+          script: npx e2e run --strict-cache --reporter list,junit
+
+      # Keep the reports, traces and screenshots, also when the tests fail.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: |
+            e2e/contactsdemo/.e2e/
+            !e2e/contactsdemo/.e2e/cache/
+          if-no-files-found: ignore

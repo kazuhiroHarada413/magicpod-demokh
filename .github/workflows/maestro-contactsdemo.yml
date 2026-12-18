@@ -1,8 +1,8 @@
 name: Maestro tests (contacts demo)
 
-# Runs on every push to any branch. Can also be started by hand from the Actions tab.
+# Stopped on push: the e2e workflow (e2e-contactsdemo.yml) runs instead.
+# Can still be started by hand from the Actions tab.
 on:
-  push:
   workflow_dispatch:
 
 jobs:

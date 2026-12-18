@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-18T05:27:26.686Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"追加\" in \"名前で検索\"",
+        "target": {
+          "role": "button",
+          "name": "追加",
+          "testId": "com.example.contactsdemo:id/add_button",
+          "selector": "id=com.example.contactsdemo:id/add_button",
+          "within": "名前で検索"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"Taro Yamada\" into textbox \"名前\"",
+        "target": {
+          "role": "textbox",
+          "name": "名前",
+          "testId": "com.example.contactsdemo:id/name_input",
+          "placeholder": "名前",
+          "selector": "id=com.example.contactsdemo:id/name_input"
+        },
+        "value": "Taro Yamada"
+      },
+      {
+        "name": "type",
+        "summary": "type \"09012345678\" into textbox \"電話番号\" in \"名前\"",
+        "target": {
+          "role": "textbox",
+          "name": "電話番号",
+          "testId": "com.example.contactsdemo:id/phone_input",
+          "placeholder": "電話番号",
+          "selector": "id=com.example.contactsdemo:id/phone_input",
+          "within": "名前"
+        },
+        "value": "09012345678"
+      },
+      {
+        "name": "type",
+        "summary": "type \"taro@example.com\" into textbox \"メールアドレス\" in \"名前\"",
+        "target": {
+          "role": "textbox",
+          "name": "メールアドレス",
+          "testId": "com.example.contactsdemo:id/email_input",
+          "placeholder": "メールアドレス",
+          "selector": "id=com.example.contactsdemo:id/email_input",
+          "within": "名前"
+        },
+        "value": "taro@example.com"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"保存\" in \"名前\"",
+        "target": {
+          "role": "button",
+          "name": "保存",
+          "testId": "com.example.contactsdemo:id/save_button",
+          "selector": "id=com.example.contactsdemo:id/save_button",
+          "within": "名前"
+        }
+      }
+    ],
+    "executor": {
+      "name": "claude-code",
+      "version": "1"
+    },
+    "recordedFor": {
+      "testId": "tests/contacts.e2e.ts::adds%20a%20contact%20and%20shows%20its%20details",
+      "targetId": "android",
+      "instructionDigest": "44a7ed3ebaf9cbca8e7485783b8b1b18f08d1e14db9d8be48b4b0e509c657c90",
+      "paramsDigest": "1b86ddf6409c402d56f3ee1ec17e9ed587b8a3efe45e671fd3034bef4804e00e",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "summary": "Tapped 追加, filled the name, phone and email fields, and tapped 保存. The app returned to the list, which now shows \"Taro Yamada\".",
+    "startPath": "com.example.contactsdemo",
+    "endPath": "com.example.contactsdemo",
+    "endAnchors": [
+      {
+        "role": "text",
+        "name": "Taro Yamada",
+        "testId": "android:id/text1"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "text",
+        "name": "連絡先がありません",
+        "testId": "com.example.contactsdemo:id/empty_text"
+      }
+    ],
+    "endWaitMs": 12747,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "99399c10b91f4c50b524fb270d38adfbd0bdf47f71268065b06131b2ad90756c",
+      "platform": "android",
+      "engineName": "mobile",
+      "engineSpiVersion": 1,
+      "appIdentity": "0040f2391a81291d3d1ea368b4736f4c7de0bcb32e62e59c206683d3683d60c6",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

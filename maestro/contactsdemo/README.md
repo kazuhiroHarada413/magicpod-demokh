@@ -22,6 +22,6 @@ maestro test maestro/contactsdemo/flows/
 
 ## GitHub Actions
 
-`.github/workflows/maestro-contactsdemo.yml` runs these tests on every push, on an Android 14 (API 34) emulator.
-You can also start it from the Actions tab (Run workflow).
+`.github/workflows/maestro-contactsdemo.yml` runs these tests on an Android 14 (API 34) emulator.
+It no longer runs on push (the e2e tests in `e2e/contactsdemo/` run instead). Start it by hand from the Actions tab (Run workflow).
 The JUnit report and the screenshots of failed steps are saved as the `maestro-results` artifact of each run.
