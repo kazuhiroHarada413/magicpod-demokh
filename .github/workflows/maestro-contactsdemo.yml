@@ -46,7 +46,13 @@ jobs:
             adb install -r "$APP_DIR/apk/contacts-demo-changed.apk"
             maestro test "$APP_DIR/flows/" --format junit --output maestro-report.xml --debug-output maestro-debug
 
-      # Keep the JUnit report and the screenshots of failed steps, also when the tests fail.
+      # Show a table of the results on the run's Summary page, also when the tests fail.
+      - name: Write test summary
+        if: always()
+        run: python3 "$APP_DIR/scripts/junit_summary.py" maestro-report.xml >> "$GITHUB_STEP_SUMMARY"
+
+      # Keep the JUnit report and the screenshots and logs of each test, also when the tests fail.
+      # Maestro writes them under maestro-debug/.maestro/, a hidden folder, so hidden files must be included.
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,4 +61,5 @@ jobs:
           path: |
             maestro-report.xml
             maestro-debug/
+          include-hidden-files: true
           if-no-files-found: ignore
