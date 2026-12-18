@@ -1,0 +1,32 @@
+# 詳細画面から削除すると、その連絡先だけが一覧から消え、ほかは残る
+appId: com.example.contactsdemo
+name: 03 連絡先を削除する
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: ../subflows/add_contact.yaml
+    env:
+      NAME: "Taro Yamada"
+      PHONE: "09012345678"
+      EMAIL: "taro@example.com"
+- runFlow:
+    file: ../subflows/add_contact.yaml
+    env:
+      NAME: "Hanako Suzuki"
+      PHONE: "08098765432"
+      EMAIL: "hanako@example.com"
+- tapOn: "Taro Yamada"
+- assertVisible: "連絡先の詳細"
+- tapOn:
+    id: delete_button
+- assertVisible:
+    id: search_input
+- assertNotVisible: "Taro Yamada"
+- assertVisible: "Hanako Suzuki"
+# 残りの1件も消すと、空の表示に戻る
+- tapOn: "Hanako Suzuki"
+- tapOn:
+    id: delete_button
+- assertNotVisible: "Hanako Suzuki"
+- assertVisible: "連絡先がありません"

@@ -1,0 +1,21 @@
+# 一覧画面から連絡先を1件追加して、一覧に戻るまで
+# 使い方: runFlow に env で NAME / PHONE / EMAIL を渡す
+appId: com.example.contactsdemo
+---
+- tapOn:
+    id: add_button
+- assertVisible: "連絡先を追加"
+- tapOn:
+    id: name_input
+- inputText: ${NAME}
+- tapOn:
+    id: phone_input
+- inputText: ${PHONE}
+- tapOn:
+    id: email_input
+- inputText: ${EMAIL}
+- hideKeyboard
+- tapOn:
+    id: register_button
+- assertVisible:
+    id: search_input

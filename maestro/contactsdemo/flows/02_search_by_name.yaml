@@ -1,0 +1,32 @@
+# 名前で検索すると、一致する連絡先だけが一覧に残り、検索を消すと全件に戻る
+appId: com.example.contactsdemo
+name: 02 名前で検索して絞り込む
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: ../subflows/add_contact.yaml
+    env:
+      NAME: "Taro Yamada"
+      PHONE: "09012345678"
+      EMAIL: "taro@example.com"
+- runFlow:
+    file: ../subflows/add_contact.yaml
+    env:
+      NAME: "Hanako Suzuki"
+      PHONE: "08098765432"
+      EMAIL: "hanako@example.com"
+- assertVisible: "Taro Yamada"
+- assertVisible: "Hanako Suzuki"
+- tapOn:
+    id: search_input
+- inputText: "Hanako"
+- hideKeyboard
+- assertVisible: "Hanako Suzuki"
+- assertNotVisible: "Taro Yamada"
+- tapOn:
+    id: search_input
+- eraseText: 20
+- hideKeyboard
+- assertVisible: "Taro Yamada"
+- assertVisible: "Hanako Suzuki"

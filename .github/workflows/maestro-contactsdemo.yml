@@ -1,0 +1,58 @@
+name: Maestro tests (contacts demo)
+
+# Runs on every push to any branch. Can also be started by hand from the Actions tab.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  maestro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MAESTRO_VERSION: 2.14.0
+      APP_DIR: maestro/contactsdemo
+    steps:
+      - uses: actions/checkout@v4
+
+      # The Android emulator needs hardware acceleration (KVM) on Linux runners.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run Maestro tests on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            maestro --version
+            adb install -r "$APP_DIR/apk/contacts-demo-changed.apk"
+            maestro test "$APP_DIR/flows/" --format junit --output maestro-report.xml --debug-output maestro-debug
+
+      # Keep the JUnit report and the screenshots of failed steps, also when the tests fail.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-results
+          path: |
+            maestro-report.xml
+            maestro-debug/
+          if-no-files-found: ignore

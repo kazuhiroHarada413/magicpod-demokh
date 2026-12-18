@@ -1,0 +1,26 @@
+# 連絡先を追加すると一覧に出て、詳細に入力どおりの値が表示される
+appId: com.example.contactsdemo
+name: 01 連絡先を追加して詳細を確認
+---
+- launchApp:
+    clearState: true
+- assertVisible: "連絡先がありません"
+- runFlow:
+    file: ../subflows/add_contact.yaml
+    env:
+      NAME: "Taro Yamada"
+      PHONE: "09012345678"
+      EMAIL: "taro@example.com"
+- assertVisible: "Taro Yamada"
+- assertNotVisible: "連絡先がありません"
+- tapOn: "Taro Yamada"
+- assertVisible: "連絡先の詳細"
+- assertVisible:
+    id: detail_name
+    text: "Taro Yamada"
+- assertVisible:
+    id: detail_phone
+    text: "09012345678"
+- assertVisible:
+    id: detail_email
+    text: "taro@example.com"
